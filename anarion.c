@@ -141,9 +141,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                                 _______, _______,
 
                     KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12,
-                    KC_INS, KC_HOME, NAV_UP  , _______ , KC_PGUP, _______,
+                    KC_INS, KC_HOME, NAV_UP  , KC_PGUP, _______, _______,
                     CW_TOGG, NAV_LEFT, NAV_DOWN, NAV_RIGHT, NAV_BSPC , _______,
-                    _______, KC_END, KC_LBRC, KC_RBRC , KC_PGDN, _______,
+                    _______, KC_END, _______, KC_PGDN, KC_LBRC, KC_RBRC,
                                                                 _______, KC_ENTER
                     ),
 
@@ -466,8 +466,8 @@ char sentence_case_press_user(uint16_t keycode, keyrecord_t* record,
       case KC_COMM:
         return shifted ? '.' : '#';
 
-      case KC_2 ... KC_0:  // 2 3 4 5 6 7 8 9 0
-      case KC_AT ... KC_RPRN:  // @ # $ % ^ & * ( )
+      case KC_2 ... KC_0:        // 2 3 4 5 6 7 8 9 0
+      case KC_AT ... KC_RPRN:    // @ # $ % ^ & * ( )
       case KC_MINS ... KC_SCLN:  // - = [ ] backslash ;
       case KC_UNDS ... KC_COLN:  // _ + { } | :
       case KC_GRV:
@@ -531,7 +531,7 @@ static void dlog_record(uint16_t keycode, keyrecord_t* record) {
   }
   uint8_t layer = read_source_layers_cache(record->event.key);
   bool is_tap_hold = IS_QK_MOD_TAP(keycode) || IS_QK_LAYER_TAP(keycode);
-  xprintf("L%-2u ", layer);  // Log the layer.
+  xprintf("L%-2u ", layer);            // Log the layer.
   if (IS_COMBOEVENT(record->event)) {  // Combos don't have a position.
     xprintf("combo   ");
   } else {  // Log the "(row,col)" position.
